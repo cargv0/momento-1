@@ -26,7 +26,15 @@ def registrarNota(estudiantes, nombre, nota):
         print("La nota debe estar entre 0 y 5.")
     else: estudiantes[nombre].append(nota)
     print(f"Nota {nota} agregada a {nombre}.")
-
+def calcular_promedio(estudiantes, nombre):
+    if nombre not in estudiantes:
+        print("El estudiante no existe.")
+    elif len(estudiantes[nombre]) == 0:
+        print(f"{nombre} aún no tiene notas.")
+    else:
+        notas = estudiantes[nombre]
+        promedio = sum(notas) / len(notas)
+        print(f"Promedio de {nombre}: {promedio:.2f}")
 def main():
     estudiantes = {}
     opcion = ""
@@ -51,11 +59,13 @@ while opcion != "4":
         except ValueError:
             print("Debes escribir un número válido.")
     elif opcion == "3":
-        print("Opción en construcción.")
+        nombre = input("Nombre del estudiante: ").strip()
+        calcular_promedio(estudiantes, nombre)
     elif opcion == "4":
         print("¡Hasta la proxima¡")
     else:
         print("Opción no válida, por favor elija dentro de las opciones habiles")
+
 
 if __name__ == "__main__": main()
 
